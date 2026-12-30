@@ -4,6 +4,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroPhone from "./components/HeroPhone";
+import DonationPage from "./donation/page";
+import ContactPage from "./contact/page";
 import { useState, type ElementType } from "react";
 
 import {
@@ -24,8 +26,6 @@ import {
   ArrowRight,
   Contact,
 } from "lucide-react";
-import DonationPage from "./donation/page";
-import ContactPage from "./contact/page";
 
 // FEATURE DATA
 const features = [
@@ -95,19 +95,22 @@ const benefits = [
 function Navbar({ onGetStarted }: { onGetStarted: () => void }) {
   return (
     <header className="navbar">
-      <a href="#" className="brand">
-        <span className="brand-icon">
-          <Heart size={21} />
-        </span>
-        <span>MOM&apos;S MILK</span>
-      </a>
+      <a href="/" className="brand">
+  <Image
+    src="/logo.png"
+    alt="Mom's Milk"
+    width={145}
+    height={26}
+    priority
+  />
+</a>
 
       <nav className="nav-links">
         <a href="#features">Features</a>
         <a href="#analytics">Analytics</a>
         <a href="#timeline">Timeline</a>
-        <Link href="/donation">Milk Donation</Link>
-        <Link href="/contact">Contact</Link>
+        <a href="#donation">Milk Donation</a>
+<a href="#contact">Contact</a>
       </nav>
 
      <button
@@ -302,22 +305,32 @@ export default function Home() {
           </p>
 
           <div className="download-buttons" id="download">
-            <a href="#" className="download-btn">
-              <Apple size={21} />
-              <span>
-                <small>Download on the</small>
-                App Store
-              </span>
-            </a>
+  {/* Apple App Store */}
+  <a href="#" className="download-btn">
+    <Image
+      src="/apple-icon.png"
+      alt="Apple"
+      width={16}
+      height={16}
+    />
+    <span>
+      App Store
+    </span>
+  </a>
 
-            <a href="#" className="download-btn">
-              <Play size={19} />
-              <span>
-                <small>GET IT ON</small>
-                Google Play
-              </span>
-            </a>
-          </div>
+  {/* Google Play */}
+  <a href="#" className="download-btn">
+    <Image
+      src="/google-play.png"
+      alt="Google Play"
+      width={16}
+      height={16}
+    />
+    <span>
+      Google Play
+    </span>
+  </a>
+</div>
 
           <p className="download-count">
             10k+ downloads
@@ -476,6 +489,15 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* DONATION SECTION */}
+<section id="donation">
+  <DonationPage />
+</section>
+
+{/* CONTACT SECTION */}
+<section id="contact">
+  <ContactPage />
+</section>
 
       {/* BOTTOM BENEFITS */}
       <section className="bottom-benefits">
@@ -503,8 +525,6 @@ export default function Home() {
           <small>Your data stays protected</small>
         </div>
       </section>
-      <DonationPage/>
-      <ContactPage/>
 
       {/* FOOTER */}
       <footer className="site-footer">
