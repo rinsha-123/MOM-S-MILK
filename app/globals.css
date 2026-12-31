@@ -26,7 +26,13 @@ body {
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
-
+main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: clamp(16px, 4vw, 60px);
+  padding-right: clamp(16px, 4vw, 60px);
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -108,108 +114,7 @@ button {
   cursor: pointer;
 }
 
-/* HERO SECTION */
 
-.hero {
-  padding: 55px 20px 60px;
-  text-align: center;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 50% 60%,
-      rgba(255, 238, 247, 0.35),
-      transparent 65%
-    );
-}
-
-.hero-content {
-  max-width: 850px;
-  margin: auto;
-}
-
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--pink);
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 700;
-}
-
-
-.hero h1 {
-  width: 553px;
-  height: 126px;
-  max-width: 100%;
-  margin: 20px auto 0;
-
-  font-family: 'Inter', sans-serif;
-  font-size: 52px;
-  font-weight: 600;
-  font-style: normal;
-  line-height: 100%;
-  letter-spacing: 1px;
-
-  text-align: center;
-}
-
-
-.hero h1 span {
-  color: var(--pink);
-}
-
-.hero-description {
-  max-width: 475px;
-  margin: 18px auto 22px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: #858585;
-}
-
-.download-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.download-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  min-width: 135px;
-  padding: 10px 17px;
-  border-radius: 30px;
-  background: #222;
-  color: white;
-  font-size: 12px;
-  transition: 0.2s;
-}
-
-.download-btn:hover {
-  transform: translateY(-3px);
-  background: #444;
-}
-
-.download-btn span {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  font-weight: 600;
-}
-
-.download-btn small {
-  font-size: 8px;
-  font-weight: 400;
-}
-
-.download-count {
-  margin-top: 12px;
-  font-size: 10px;
-  color: #999;
-}
 
 /* ORIGINAL MOBILE MOCKUP */
 
@@ -2050,4 +1955,8 @@ button {
 }
 html {
   scroll-behavior: smooth;
+}
+/* Hide duplicate donation navbar on homepage */
+#donation .donation-page > .site-navbar {
+  display: none;
 }

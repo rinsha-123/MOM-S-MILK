@@ -1,16 +1,19 @@
 
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import HeroPhone from "./components/HeroPhone";
-import DonationPage from "./donation/page";
-import ContactPage from "./contact/page";
-import { useState, type ElementType } from "react";
+import Header from "@/components/layout/Header/Header";
+import Hero from "@/components/home/Hero/Hero";
+import Features from "@/components/home/Features/Features";
+import Analytics from "@/components/home/Analytics/Analytics";
+import Timeline from "@/components/home/Timeline/Timeline";
+import Donation from "@/components/home/Donation/Donation";
+import ContactPage from "@/components/home/Contact/Contact";
+import Footer from "@/components/layout/Footer/Footer";
+import type { ElementType } from "react";
 
 import {
   Heart,
-  Menu,
   Apple,
   Play,
   Milk,
@@ -23,7 +26,6 @@ import {
   Smartphone,
   Lock,
   Sparkles,
-  ArrowRight,
   Contact,
 } from "lucide-react";
 
@@ -91,50 +93,6 @@ const benefits = [
   },
 ];
 
-// NAVBAR
-function Navbar({ onGetStarted }: { onGetStarted: () => void }) {
-  return (
-    <header className="navbar">
-      <a href="/" className="brand">
-  <Image
-    src="/logo.png"
-    alt="Mom's Milk"
-    width={145}
-    height={26}
-    priority
-  />
-</a>
-
-      <nav className="nav-links">
-        <a href="#features">Features</a>
-        <a href="#analytics">Analytics</a>
-        <a href="#timeline">Timeline</a>
-        <a href="#donation">Milk Donation</a>
-<a href="#contact">Contact</a>
-      </nav>
-
-     <button
-  type="button"
-  className="nav-cta"
-  onClick={onGetStarted}
->
-  Get Started <ArrowRight size={15} />
-</button>
-
-      <button
-        className="mobile-menu"
-        aria-label="Toggle navigation menu"
-        onClick={() => {
-          document
-            .querySelector(".nav-links")
-            ?.classList.toggle("show-mobile");
-        }}
-      >
-        <Menu size={23} />
-      </button>
-    </header>
-  );
-}
 
 
 // HERO MOBILE MOCKUP
@@ -254,245 +212,21 @@ function FeatureCard({
 
 // MAIN HOME PAGE
 export default function Home() {
-  const [isPhoneOpen, setIsPhoneOpen] = useState(false);
 
   return (
     <main>
-      <Navbar onGetStarted={() => setIsPhoneOpen(true)} />
-        {/* PHONE MOCKUP POPUP */}
-{isPhoneOpen && (
-  <div
-    className="phone-popup-overlay"
-    onClick={() => setIsPhoneOpen(false)}
-  >
-    <div
-      className="phone-popup-content"
-      onClick={(event) => event.stopPropagation()}
-    >
-      <button
-        className="phone-popup-close"
-        onClick={() => setIsPhoneOpen(false)}
-        aria-label="Close popup"
-      >
-        ×
-      </button>
-
-      <Image
-  src="/MOMS-MILK.png"
-  alt="Get the Mom's Milk app"
-  width={386}
-  height={400}
-  className="get-started-popup-image"
-/>
-    </div>
-  </div>
-)}
+      <Header />
+       
 
       {/* HERO SECTION */}
-      <section className="hero">
-        <div className="hero-content">
-          <span className="hero-tag">
-            <Sparkles size={13} />
-            YOUR PARENTING COMPANION
-          </span>
+<Hero />
 
-          <h1>Care Made Simple For New Moms</h1>
+<Features />
 
-          <p className="hero-description">
-            Moms Milk helps you track your baby&apos;s feeding,
-            sleep, and diaper routines and connect with trusted
-            milk donors nearby.
-          </p>
+<Analytics />
 
-          <div className="download-buttons" id="download">
-  {/* Apple App Store */}
-  <a href="#" className="download-btn">
-    <Image
-      src="/apple-icon.png"
-      alt="Apple"
-      width={16}
-      height={16}
-    />
-    <span>
-      App Store
-    </span>
-  </a>
-
-  {/* Google Play */}
-  <a href="#" className="download-btn">
-    <Image
-      src="/google-play.png"
-      alt="Google Play"
-      width={16}
-      height={16}
-    />
-    <span>
-      Google Play
-    </span>
-  </a>
-</div>
-
-          <p className="download-count">
-            10k+ downloads
-          </p>
-
-          <HeroPhone />
-        </div>
-      </section>
-
-      {/* FEATURES SECTION */}
-      <section className="features-section" id="features">
-        <span className="section-tag">FEATURES</span>
-
-        <h2>Everything you need</h2>
-
-        <p className="section-description">
-          Comprehensive tools designed for the modern parent
-        </p>
-
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <FeatureCard
-              key={feature.title}
-              {...feature}
-            />
-          ))}
-        </div>
-
-        <div className="benefit-grid">
-          {benefits.map((benefit) => (
-            <div
-              className="benefit-card"
-              key={benefit.title}
-            >
-              <span className="benefit-symbol">
-                {benefit.icon}
-              </span>
-
-              <h4>{benefit.title}</h4>
-
-              <p>{benefit.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ANALYTICS SECTION */}
-      <section className="split-section" id="analytics">
-        <div className="split-content">
-          <span className="section-tag">
-            ANALYTICS
-          </span>
-
-          <h2>
-            Insights that
-            <span>matter</span>
-          </h2>
-
-          <p className="split-description">
-            Beautiful visualizations reveal patterns you never
-            knew existed. Make informed decisions backed by data.
-          </p>
-
-          <div className="info-list">
-            <div className="info-item">
-              <span className="info-icon">
-                <TrendingUp size={16} />
-              </span>
-
-              <div>
-                <strong>Predictive Analytics</strong>
-                <small>
-                  AI forecasts feeding times and sleep patterns
-                </small>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <span className="info-icon">
-                <BarChart3 size={16} />
-              </span>
-
-              <div>
-                <strong>Growth Tracking</strong>
-                <small>
-                  Monitor developmental milestones automatically
-                </small>
-              </div>
-            </div>
-
-            <div className="info-item">
-              <span className="info-icon">
-                <FileText size={16} />
-              </span>
-
-              <div>
-                <strong>Export Reports</strong>
-                <small>
-                  Share insights with pediatricians instantly
-                </small>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="split-phone">
-          <AnalyticsPhone />
-        </div>
-      </section>
-
-      {/* TIMELINE SECTION */}
-      <section className="split-section timeline-section" id="timeline">
-        <div className="split-phone timeline-phone">
-          <AnalyticsPhone />
-        </div>
-
-        <div className="split-content">
-          <span className="section-tag">
-            TIMELINE
-          </span>
-
-          <h2>
-            Every moment,
-            <span>captured</span>
-          </h2>
-
-          <p className="split-description">
-            Effortless logging with intelligent suggestions.
-            Your baby&apos;s day, beautifully organized.
-          </p>
-
-          <div className="timeline-list">
-            <div className="timeline-card">
-              <strong>One-Tap Logging</strong>
-              <span>3s</span>
-              <small>
-                Record activities in under 3 seconds
-              </small>
-            </div>
-
-            <div className="timeline-card">
-              <strong>Smart Reminders</strong>
-              <span>100%</span>
-              <small>
-                Never miss a feeding or medication
-              </small>
-            </div>
-
-            <div className="timeline-card">
-              <strong>Photo Timeline</strong>
-              <span>∞</span>
-              <small>
-                Attach memories to every moment
-              </small>
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* DONATION SECTION */}
-<section id="donation">
-  <DonationPage />
-</section>
+     <Timeline /> 
+     <Donation />
 
 {/* CONTACT SECTION */}
 <section id="contact">
@@ -526,33 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <div>
-          <h3><Heart size={19} /> Mom's Milk</h3>
-          <p>Empowering mothers with smart tracking and community support.</p>
-        </div>
-        <div>
-          <strong>Product</strong>
-          <Link href="/features">Features</Link>
-          <Link href="/analytics">Analytics</Link>
-          <Link href="/donation">Milk Donation</Link>
-        </div>
-        <div>
-          <strong>Community</strong>
-          <span>Safety Guidelines</span>
-          <span>Success Stories</span>
-        </div>
-        <div>
-          <strong>Support</strong>
-          <Link href="/contact">Contact Us</Link>
-          <span>Help Center</span>
-          <span>Privacy Policy</span>
-        </div>
-        <small className="footer-copy">
-          © 2026 Mom's Milk. All rights reserved.
-        </small>
-      </footer>
+      <Footer />
     </main>
   );
 }

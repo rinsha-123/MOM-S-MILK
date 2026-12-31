@@ -1,0 +1,92 @@
+
+.footer {
+  width: 100%;
+  background: #171717;
+  color: #ffffff;
+  padding: 45px 5% 20px;
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 35px;
+}
+
+.brand h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.brand h3 svg {
+  color: #f59b91;
+}
+
+.brand p {
+  max-width: 280px;
+  margin-top: 12px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footerColumn strong {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.footerColumn a,
+.footerColumn span {
+  color: #aaa;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footerColumn a:hover {
+  color: #f59b91;
+}
+
+.footerBottom {
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  color: #999;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .footer {
+    padding: 35px 22px 20px;
+  }
+
+  .footerContent {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 20px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+.logo {
+  width: 145px;
+  height: 26px;
+  object-fit: contain;
+  object-position: left;
+}
+.logo {
+  width: 145px;
+  height: 26px;
+  object-fit: contain;
+  object-position: left;
+  display: block;
+}
