@@ -677,19 +677,17 @@ button {
 }
  .hero-description {
   width: 100%;
-  max-width: 350px;
   font-size: 12px;
   line-height: 1.7;
   margin: 18px auto 22px;
   text-align: center;
-  color:#373737
+  color: #373737;
 }
 
   .hero-phone {
-    max-width: 390px;
-    margin-top: 28px;
-  }
-
+  width: 100%;
+  margin-top: 28px;
+}
   .phone-glow {
     filter: blur(48px);
   }
@@ -1064,7 +1062,7 @@ button {
 
 /* COMMON NAVBAR */
 .site-navbar {
-  max-width: 1100px;
+  width: 1100px;
   margin: auto;
   padding: 22px 30px;
   display: flex;
@@ -1117,7 +1115,7 @@ button {
 
 /* DONATION HERO */
 .donation-hero {
-  max-width: 1000px;
+  width: 1000px;
   margin: 65px auto;
   padding: 20px;
   display: grid;
@@ -1250,7 +1248,7 @@ button {
 /* DONATION STEPS */
 .donation-steps,
 .reviews-section {
-  max-width: 1000px;
+  width: 1000px;
   margin: 70px auto;
   padding: 20px;
   text-align: center;
@@ -1366,7 +1364,7 @@ button {
 
 .donation-stats,
 .contact-stats {
-  max-width: 750px;
+  width: 750px;
   margin: 40px auto;
   display: flex;
   justify-content: space-around;
@@ -1395,7 +1393,7 @@ button {
 
 /* CONTACT PAGE */
 .contact-section {
-  max-width: 1000px;
+  width: 100%;
   margin: 70px auto 100px;
   padding: 20px;
   display: grid;
@@ -1535,7 +1533,7 @@ button {
 }
 
 .site-footer p {
-  max-width: 180px;
+  width: 180px;
   color: #999;
   font-size: 11px;
   line-height: 1.7;
@@ -1652,7 +1650,7 @@ button {
 /* Main Contact Section */
 
 .contact-container {
-  max-width: 1000px;
+ width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1940,7 +1938,7 @@ button {
 .get-started-popup-image {
   display: block;
   width: 100%;
-  max-width: 386px;
+  width: 386px;
   height: auto;
   border-radius: 16px;
 }
@@ -1950,7 +1948,7 @@ button {
   background: white;
   padding: 10px;
   border-radius: 20px;
-  max-width: 420px;
+  width: 420px;
   width: 100%;
 }
 html {

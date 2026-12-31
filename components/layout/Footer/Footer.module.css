@@ -1,6 +1,6 @@
-
 .footer {
-  width: 100%;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   background: #171717;
   color: #ffffff;
   padding: 45px 5% 20px;

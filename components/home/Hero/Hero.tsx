@@ -9,9 +9,9 @@ export default function Hero() {
     <section className={styles.hero}>
   <div className={styles.heroContent}>
         <span className={styles.heroTagline}>
-          <Sparkles size={13} />
-          YOUR PARENTING COMPANION
-        </span>
+  <Sparkles size={13} />
+  TRUSTED BY 10,000+ MOTHERS
+</span>
 
         <h1>Care Made Simple For New Moms</h1>
 
